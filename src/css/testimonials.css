@@ -1,0 +1,197 @@
+/* ==========================================================
+   TESTIMONIALS
+========================================================== */
+
+.testimonials{
+
+    position:relative;
+
+    padding:120px 0;
+
+    background:var(--color-bg);
+
+}
+
+.testimonials__grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+    margin-top:70px;
+
+}
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.testimonial{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    padding:38px 34px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.testimonial:hover{
+
+    transform:translateY(-8px);
+
+    border-color:rgba(215,180,106,.35);
+
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.35);
+
+}
+
+/* ==========================================================
+   STARS
+========================================================== */
+
+.testimonial__stars{
+
+    margin-bottom:24px;
+
+    color:var(--color-primary);
+
+    font-size:1.1rem;
+
+    letter-spacing:3px;
+
+}
+
+/* ==========================================================
+   REVIEW
+========================================================== */
+
+.testimonial__review{
+
+    flex:1;
+
+    margin-bottom:36px;
+
+    color:var(--color-muted);
+
+    line-height:1.9;
+
+    font-style:italic;
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.testimonial__footer{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.testimonial__avatar{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        #c89b4f
+    );
+
+    color:#111;
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+    flex-shrink:0;
+
+}
+
+.testimonial__footer h4{
+
+    margin-bottom:6px;
+
+    color:#fff;
+
+    font-size:1rem;
+
+}
+
+.testimonial__footer span{
+
+    color:var(--color-muted);
+
+    font-size:.9rem;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+    .testimonials{
+
+        padding:100px 0;
+
+    }
+
+    .testimonials__grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .testimonials{
+
+        padding:80px 0;
+
+    }
+
+    .testimonials__grid{
+
+        grid-template-columns:1fr;
+
+        gap:24px;
+
+    }
+
+}

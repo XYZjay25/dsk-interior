@@ -1,0 +1,155 @@
+/* ==========================================================
+   TYPOGRAPHY
+========================================================== */
+
+body{
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.7;
+    font-weight:400;
+    color:var(--color-text);
+    background:var(--color-bg);
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-family:var(--font-heading);
+    font-weight:600;
+    line-height:1.05;
+    color:var(--color-text);
+}
+
+h1{
+    font-size:clamp(3.8rem,7vw,6.8rem);
+}
+
+h2{
+    font-size:clamp(2.8rem,5vw,4.5rem);
+}
+
+h3{
+    font-size:clamp(1.8rem,3vw,2.5rem);
+}
+
+h4{
+    font-size:1.5rem;
+}
+
+h5{
+    font-size:1.2rem;
+}
+
+h6{
+    font-size:1rem;
+}
+
+/* ===========================
+   PARAGRAPH
+=========================== */
+
+p{
+    color:var(--color-text-muted);
+    line-height:1.9;
+}
+
+/* ===========================
+   SECTION
+=========================== */
+
+.section__label{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--color-primary);
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.82rem;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+.section__label::before{
+
+    content:"";
+
+    width:42px;
+
+    height:1px;
+
+    background:var(--color-primary);
+
+}
+
+.section__title{
+
+    max-width:900px;
+
+    margin-bottom:26px;
+
+}
+
+.section__description{
+
+    max-width:680px;
+
+    font-size:1rem;
+
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a{
+
+    transition:var(--transition-normal);
+
+}
+
+/* ===========================
+   GOLD TEXT
+=========================== */
+
+.text-gold{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================
+   SILVER TEXT
+=========================== */
+
+.text-silver{
+
+    color:var(--color-silver);
+
+}
+
+/* ===========================
+   MUTED TEXT
+=========================== */
+
+.text-muted{
+
+    color:var(--color-text-muted);
+
+}
