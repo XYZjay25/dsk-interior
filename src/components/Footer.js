@@ -17,29 +17,69 @@ export default function Footer() {
                 <img
                     src="/images/logo/logo.png"
                     alt="DSK Interior"
-                    class="footer__logo"
-                >
+                    class="footer__logo">
 
                 <p class="footer__description">
 
-                    DSK INTERIOR menghadirkan solusi interior modern,
-                    elegan, dan fungsional untuk hunian maupun ruang
-                    komersial dengan kualitas pengerjaan terbaik.
+                    DSK Interior menghadirkan solusi desain interior,
+                    custom furniture, dan renovasi untuk hunian maupun
+                    ruang komersial dengan kualitas pengerjaan premium
+                    sejak tahun 2012.
 
                 </p>
 
+                <div class="footer__social">
+
+                    <a href="#" aria-label="Instagram">
+
+                        Instagram
+
+                    </a>
+
+                    <a href="https://wa.me/6282218625223" target="_blank">
+
+                        WhatsApp
+
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+
+                        TikTok
+
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+
+                        Facebook
+
+                    </a>
+
+                </div>
+
             </div>
 
-            <!-- MENU -->
+            <!-- QUICK LINKS -->
 
             <div class="footer__column">
 
-                <h3>Quick Links</h3>
+                <h3>
+
+                    Quick Links
+
+                </h3>
 
                 <a href="#home">Home</a>
+
                 <a href="#about">About</a>
+
                 <a href="#services">Services</a>
+
                 <a href="#portfolio">Portfolio</a>
+
+                <a href="#process">Process</a>
+
+                <a href="#testimonials">Testimonials</a>
+
                 <a href="#contact">Contact</a>
 
             </div>
@@ -48,12 +88,22 @@ export default function Footer() {
 
             <div class="footer__column">
 
-                <h3>Services</h3>
+                <h3>
+
+                    Our Services
+
+                </h3>
+
+                <a href="#">Interior Design</a>
 
                 <a href="#">Kitchen Set</a>
-                <a href="#">Bedroom</a>
-                <a href="#">Office</a>
-                <a href="#">Living Room</a>
+
+                <a href="#">Bedroom Interior</a>
+
+                <a href="#">Office Interior</a>
+
+                <a href="#">Custom Furniture</a>
+
                 <a href="#">Renovation</a>
 
             </div>
@@ -62,13 +112,41 @@ export default function Footer() {
 
             <div class="footer__column">
 
-                <h3>Contact</h3>
+                <h3>
 
-                <p>Banjaran, Bandung, Jawa Barat</p>
+                    Contact
 
-                <p>+62 822-1862-5223</p>
+                </h3>
 
-                <p>dskinterior@gmail.com</p>
+                <p>
+
+                    📍 Banjaran, Bandung, Jawa Barat
+
+                </p>
+
+                <p>
+
+                    📞 +62 822-1862-5223
+
+                </p>
+
+                <p>
+
+                    ✉ groupdsk82@gmail.com
+
+                </p>
+
+                <p>
+
+                    🕒 Monday - Saturday
+
+                </p>
+
+                <p>
+
+                    08.00 - 17.00 WIB
+
+                </p>
 
             </div>
 
@@ -78,7 +156,19 @@ export default function Footer() {
 
             <p>
 
-                © ${year} DSK INTERIOR. All Rights Reserved.
+                © ${year} DSK Interior. All Rights Reserved.
+
+            </p>
+
+            <p>
+
+                Designed & Developed by
+
+                <strong>
+
+                    Kusuma Technologies
+
+                </strong>
 
             </p>
 

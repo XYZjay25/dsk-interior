@@ -1,30 +1,36 @@
 const projects = [
     {
+        id: 1,
         image: "/images/portfolio/portfolio-1.jpeg",
         title: "Luxury Kitchen Set",
         category: "Kitchen Set"
     },
     {
+        id: 2,
         image: "/images/portfolio/portfolio-2.jpeg",
         title: "Modern Bedroom",
         category: "Bedroom"
     },
     {
+        id: 3,
         image: "/images/portfolio/portfolio-3.jpeg",
         title: "Executive Office",
         category: "Office"
     },
     {
+        id: 4,
         image: "/images/portfolio/portfolio-4.jpeg",
         title: "Elegant Living Room",
         category: "Living Room"
     },
     {
+        id: 5,
         image: "/images/portfolio/portfolio-5.jpeg",
         title: "Cafe Interior",
         category: "Commercial"
     },
     {
+        id: 6,
         image: "/images/portfolio/portfolio-6.jpeg",
         title: "Luxury Residence",
         category: "Residential"
@@ -82,11 +88,13 @@ export default function Portfolio() {
 
                         </h3>
 
-                        <a href="#contact" class="portfolio__button">
+                        <button
+    class="portfolio__button portfolio__view"
+    data-project="${project.id}">
 
-                            View Project →
+    View Project →
 
-                        </a>
+</button>
 
                     </div>
 
@@ -97,7 +105,26 @@ export default function Portfolio() {
         </div>
 
     </div>
+<div class="portfolio-modal">
 
+    <div class="portfolio-modal__overlay"></div>
+
+    <div class="portfolio-modal__content">
+
+        <button
+            class="portfolio-modal__close">
+
+            ✕
+
+        </button>
+
+        <div id="portfolio-detail">
+
+        </div>
+
+    </div>
+
+</div>
 </section>
 
 `;

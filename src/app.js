@@ -7,12 +7,18 @@ import Process from "./components/Process";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import VideoSection from "./components/VideoSection";
+import TrustedBy from "./components/TrustedBy";
+import ScrollProgress from "./components/ScrollProgress";
+import FloatingWhatsapp from "./components/FloatingWhatsapp";
 
 export default function App() {
 
     return `
 
         ${Navbar()}
+        ${ScrollProgress()}
+        ${FloatingWhatsapp()}
 
         <main>
 
@@ -24,6 +30,8 @@ export default function App() {
 
             ${Portfolio()}
 
+            ${VideoSection()}
+
             ${Process()}
 
             ${Testimonials()}
@@ -31,6 +39,8 @@ export default function App() {
             ${Contact()}
 
             ${Footer()}
+
+            ${TrustedBy()}
 
         </main>
 

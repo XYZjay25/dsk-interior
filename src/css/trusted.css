@@ -1,0 +1,95 @@
+/* ==========================================================
+   TRUSTED BY
+========================================================== */
+
+.trusted{
+
+    padding:140px 0;
+
+    background:#fff;
+
+}
+
+.trusted__grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+    margin-top:70px;
+
+}
+
+.trusted__card{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:130px;
+
+    padding:20px;
+
+    border-radius:22px;
+
+    background:#fafafa;
+
+    border:1px solid rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.trusted__card span{
+
+    text-align:center;
+
+    font-weight:700;
+
+    color:#333;
+
+    line-height:1.6;
+
+}
+
+.trusted__card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.08);
+
+    border-color:rgba(212,175,55,.25);
+
+}
+
+@media(max-width:992px){
+
+    .trusted__grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:640px){
+
+    .trusted{
+
+        padding:90px 0;
+
+    }
+
+    .trusted__grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

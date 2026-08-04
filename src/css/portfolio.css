@@ -1,14 +1,17 @@
 /* ==========================================================
-   PORTFOLIO
+   PORTFOLIO FINAL V2
+   PART 1
 ========================================================== */
 
 .portfolio{
 
     position:relative;
 
-    padding:120px 0;
+    padding:140px 0;
 
     background:var(--color-bg);
+
+    overflow:hidden;
 
 }
 
@@ -22,7 +25,9 @@
 
     grid-template-columns:repeat(3,1fr);
 
-    gap:28px;
+    gap:32px;
+
+    align-items:start;
 
 }
 
@@ -36,20 +41,29 @@
 
     overflow:hidden;
 
-    border-radius:24px;
+    min-height:430px;
 
-    cursor:pointer;
+    border-radius:28px;
 
     background:#111;
 
-    min-height:420px;
+    isolation:isolate;
+
+    cursor:pointer;
+
+    transition:
+
+        transform .45s ease,
+
+        box-shadow .45s ease;
 
     box-shadow:
-        0 20px 55px rgba(0,0,0,.28);
+
+        0 20px 60px rgba(0,0,0,.22);
 
 }
 
-/* Masonry */
+/* Premium Masonry */
 
 .portfolio__card:nth-child(2){
 
@@ -62,6 +76,10 @@
     min-height:560px;
 
 }
+
+/* ==========================================================
+   IMAGE
+========================================================== */
 
 .portfolio__card img{
 
@@ -77,9 +95,41 @@
 
     transition:
 
-        transform .7s ease,
+        transform .8s cubic-bezier(.2,.6,.2,1),
 
         filter .5s ease;
+
+}
+
+/* ==========================================================
+   GRADIENT
+========================================================== */
+
+.portfolio__card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            to top,
+
+            rgba(0,0,0,.92),
+
+            rgba(0,0,0,.45),
+
+            rgba(0,0,0,0)
+
+        );
+
+    z-index:1;
+
+    transition:.45s ease;
 
 }
 
@@ -93,43 +143,41 @@
 
     inset:0;
 
+    z-index:2;
+
     display:flex;
 
     flex-direction:column;
 
     justify-content:flex-end;
 
-    padding:36px;
-
-    background:
-
-        linear-gradient(
-
-            to top,
-
-            rgba(0,0,0,.88),
-
-            rgba(0,0,0,.15),
-
-            rgba(0,0,0,0)
-
-        );
-
-    transition:.45s ease;
+    padding:34px;
 
 }
 
 .portfolio__overlay span{
 
+    display:inline-flex;
+
+    width:max-content;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    background:rgba(212,175,55,.14);
+
     color:var(--color-primary);
 
-    font-size:.85rem;
+    font-size:.78rem;
+
+    font-weight:600;
 
     letter-spacing:2px;
 
     text-transform:uppercase;
 
-    margin-bottom:12px;
+    margin-bottom:16px;
 
 }
 
@@ -139,9 +187,11 @@
 
     font-size:2rem;
 
+    line-height:1.2;
+
     margin-bottom:18px;
 
-    line-height:1.2;
+    max-width:320px;
 
 }
 
@@ -151,21 +201,39 @@
 
     align-items:center;
 
-    gap:10px;
+    gap:12px;
 
     width:max-content;
 
-    color:#fff;
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:#fff;
+
+    color:#111;
 
     font-weight:600;
 
-    transition:.35s ease;
+    cursor:pointer;
+
+    transition:
+
+        transform .35s ease,
+
+        background .35s ease,
+
+        color .35s ease;
 
 }
 
 .portfolio__button:hover{
 
-    color:var(--color-primary);
+    background:var(--color-primary);
+
+    color:#111;
 
 }
 
@@ -173,15 +241,25 @@
    HOVER
 ========================================================== */
 
+.portfolio__card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+
+        0 35px 80px rgba(0,0,0,.35);
+
+}
+
 .portfolio__card:hover img{
 
     transform:scale(1.08);
 
-    filter:brightness(.8);
+    filter:brightness(.75);
 
 }
 
-.portfolio__card:hover .portfolio__overlay{
+.portfolio__card:hover::before{
 
     background:
 
@@ -189,9 +267,9 @@
 
             to top,
 
-            rgba(0,0,0,.92),
+            rgba(0,0,0,.96),
 
-            rgba(0,0,0,.25),
+            rgba(0,0,0,.55),
 
             rgba(0,0,0,.05)
 
@@ -199,51 +277,845 @@
 
 }
 
+.portfolio__card:hover .portfolio__button{
+
+    transform:translateX(8px);
+
+}
 /* ==========================================================
-   RESPONSIVE
+   PORTFOLIO MODAL
 ========================================================== */
 
-@media (max-width:992px){
+.portfolio-modal{
 
-    .portfolio{
+    position:fixed;
 
-        padding:100px 0;
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity .35s ease,
+        visibility .35s ease;
+
+}
+
+.portfolio-modal--show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ==========================================================
+   OVERLAY
+========================================================== */
+
+.portfolio-modal__overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.72);
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+}
+
+/* ==========================================================
+   PANEL
+========================================================== */
+
+.portfolio-modal__content{
+
+    position:relative;
+
+    width:min(1280px,92vw);
+
+    height:100vh;
+
+    background:#fff;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    box-shadow:
+        -30px 0 80px rgba(0,0,0,.22);
+
+    animation:portfolioSlide .45s cubic-bezier(.2,.8,.2,1);
+
+}
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+@keyframes portfolioSlide{
+
+    from{
+
+        transform:translateX(100px);
+
+        opacity:0;
 
     }
 
-    .portfolio__grid{
+    to{
 
-        grid-template-columns:repeat(2,1fr);
+        transform:translateX(0);
+
+        opacity:1;
 
     }
 
 }
 
-@media (max-width:768px){
+/* ==========================================================
+   CUSTOM SCROLLBAR
+========================================================== */
 
-    .portfolio{
+.portfolio-modal__content::-webkit-scrollbar{
 
-        padding:80px 0;
+    width:10px;
+
+}
+
+.portfolio-modal__content::-webkit-scrollbar-track{
+
+    background:#f3f3f3;
+
+}
+
+.portfolio-modal__content::-webkit-scrollbar-thumb{
+
+    background:rgba(0,0,0,.18);
+
+    border-radius:999px;
+
+}
+
+.portfolio-modal__content::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-primary);
+
+}
+
+/* ==========================================================
+   CLOSE BUTTON
+========================================================== */
+
+.portfolio-modal__close{
+
+    position:sticky;
+
+    top:24px;
+
+    margin-left:auto;
+
+    margin-right:28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:52px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#111;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    z-index:20;
+
+    transition:
+        background .35s ease,
+        transform .35s ease;
+
+}
+
+.portfolio-modal__close:hover{
+
+    background:var(--color-primary);
+
+    color:#111;
+
+    transform:rotate(90deg);
+
+}
+
+/* ==========================================================
+   CONTENT
+========================================================== */
+
+#portfolio-detail{
+
+    padding:40px 60px 80px;
+
+}
+
+/* ==========================================================
+   SECTION SPACING
+========================================================== */
+
+.portfolio-detail{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:90px;
+
+}
+
+/* ==========================================================
+   BACKDROP LOCK
+========================================================== */
+
+body.portfolio-open{
+
+    overflow:hidden;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+    .portfolio-modal__content{
+
+        width:100vw;
 
     }
 
-    .portfolio__grid{
+    #portfolio-detail{
+
+        padding:32px;
+
+    }
+
+}
+
+@media(max-width:640px){
+
+    .portfolio-modal__content{
+
+        width:100vw;
+
+    }
+
+    #portfolio-detail{
+
+        padding:22px;
+
+    }
+
+    .portfolio-modal__close{
+
+        width:46px;
+
+        height:46px;
+
+        margin-right:18px;
+
+    }
+
+}
+/* ==========================================================
+   PROJECT HERO
+========================================================== */
+
+.portfolio-detail__top{
+
+    display:grid;
+
+    grid-template-columns:1.35fr .9fr;
+
+    gap:60px;
+
+    align-items:center;
+
+}
+
+.portfolio-detail__left{
+
+    position:relative;
+
+}
+
+.portfolio-detail__hero{
+
+    width:100%;
+
+    height:680px;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:30px;
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.18);
+
+}
+
+/* ==========================================================
+   RIGHT SIDE
+========================================================== */
+
+.portfolio-detail__right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.portfolio-detail__category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    width:max-content;
+
+    padding:10px 20px;
+
+    border-radius:999px;
+
+    background:rgba(212,175,55,.12);
+
+    color:var(--color-primary);
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+.portfolio-detail__right h2{
+
+    font-size:3.2rem;
+
+    line-height:1.15;
+
+    color:#111;
+
+    margin-bottom:26px;
+
+}
+
+.portfolio-detail__right p{
+
+    color:#666;
+
+    font-size:1.05rem;
+
+    line-height:2;
+
+    margin-bottom:38px;
+
+}
+
+/* ==========================================================
+   PROJECT INFO
+========================================================== */
+
+.portfolio-detail__info{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:40px;
+
+}
+
+.portfolio-detail__info div{
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:#fafafa;
+
+    border:1px solid rgba(0,0,0,.06);
+
+    transition:.35s ease;
+
+}
+
+.portfolio-detail__info div:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.08);
+
+}
+
+.portfolio-detail__info strong{
+
+    display:block;
+
+    color:#111;
+
+    margin-bottom:10px;
+
+    font-size:.92rem;
+
+    letter-spacing:.5px;
+
+}
+
+.portfolio-detail__info span{
+
+    color:#777;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================================
+   CTA BUTTON
+========================================================== */
+
+.portfolio-detail .btn{
+
+    width:max-content;
+
+    min-width:240px;
+
+    justify-content:center;
+
+    padding:18px 34px;
+
+    border-radius:999px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.15);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.portfolio-detail .btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.22);
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+    .portfolio-detail__top{
 
         grid-template-columns:1fr;
 
     }
 
-    .portfolio__card{
+    .portfolio-detail__hero{
 
-        min-height:360px;
+        height:520px;
 
     }
 
-    .portfolio__card:nth-child(2),
+}
 
-    .portfolio__card:nth-child(5){
+@media(max-width:768px){
 
-        min-height:360px;
+    .portfolio-detail__hero{
+
+        height:360px;
+
+        border-radius:22px;
+
+    }
+
+    .portfolio-detail__right h2{
+
+        font-size:2.2rem;
+
+    }
+
+    .portfolio-detail__info{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/* ==========================================================
+   GALLERY
+========================================================== */
+
+.portfolio-detail__gallery-wrapper{
+
+    padding-top:20px;
+
+}
+
+.portfolio-detail__gallery-wrapper h3,
+
+.portfolio-detail__video h3{
+
+    font-size:2rem;
+
+    color:#111;
+
+    margin-bottom:28px;
+
+}
+
+.portfolio-detail__gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.portfolio-detail__gallery img{
+
+    width:100%;
+
+    aspect-ratio:1;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        filter .35s ease;
+
+}
+
+.portfolio-detail__gallery img:hover{
+
+    transform:translateY(-8px) scale(1.03);
+
+    filter:brightness(.95);
+
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.18);
+
+}
+
+/* ==========================================================
+   VIDEO
+========================================================== */
+
+.portfolio-detail__video{
+
+    padding-top:10px;
+
+}
+
+.portfolio-detail__video video{
+
+    width:100%;
+
+    border-radius:24px;
+
+    display:block;
+
+    background:#111;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.18);
+
+}
+
+/* ==========================================================
+   CTA
+========================================================== */
+
+.portfolio-detail__cta{
+
+    margin-top:20px;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        135deg,
+        #111,
+        #1d1d1d
+    );
+
+    text-align:center;
+
+}
+
+.portfolio-detail__cta h2{
+
+    color:#fff;
+
+    font-size:2.3rem;
+
+    margin-bottom:16px;
+
+}
+
+.portfolio-detail__cta p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:rgba(255,255,255,.7);
+
+    line-height:1.9;
+
+    margin-bottom:34px;
+
+}
+
+/* ==========================================================
+   RELATED PROJECT
+========================================================== */
+
+.portfolio-detail__related{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+}
+
+.portfolio-related-card{
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:#fafafa;
+
+    cursor:pointer;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.portfolio-related-card img{
+
+    width:100%;
+
+    height:240px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.portfolio-related-card h4{
+
+    padding:22px;
+
+    font-size:1.2rem;
+
+    color:#111;
+
+}
+
+.portfolio-related-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.12);
+
+}
+
+/* ==========================================================
+   LIGHTBOX
+========================================================== */
+
+.gallery-lightbox{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:10000;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(0,0,0,.92);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s ease;
+
+}
+
+.gallery-lightbox--show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.gallery-lightbox img{
+
+    max-width:88vw;
+
+    max-height:88vh;
+
+    border-radius:20px;
+
+}
+
+.gallery-lightbox__close{
+
+    position:absolute;
+
+    top:40px;
+
+    right:40px;
+
+    width:52px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    color:#111;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+    .portfolio-detail__gallery{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .portfolio-detail__related{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:640px){
+
+    .portfolio-detail{
+
+        gap:60px;
+
+    }
+
+    .portfolio-detail__gallery{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .portfolio-detail__gallery-wrapper h3,
+
+    .portfolio-detail__video h3{
+
+        font-size:1.5rem;
+
+    }
+
+    .portfolio-detail__cta{
+
+        padding:36px 24px;
+
+    }
+
+    .portfolio-detail__cta h2{
+
+        font-size:1.8rem;
+
+    }
+
+    .gallery-lightbox__close{
+
+        top:20px;
+
+        right:20px;
 
     }
 

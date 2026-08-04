@@ -12,6 +12,8 @@
 ========================================================== */
 
 @import "./animation.css";
+@import "./scroll-progress.css";
+@import "./floating-whatsapp.css";
 
 /* ==========================================================
    LAYOUT
@@ -27,9 +29,12 @@
 @import "./about.css";
 @import "./services.css";
 @import "./portfolio.css";
+@import "./video-section.css";
 @import "./process.css";
 @import "./testimonials.css";
+@import "./trusted.css";
 @import "./contact.css";
+
 
 /* ==========================================================
    FOOTER

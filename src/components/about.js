@@ -53,6 +53,33 @@ export default function About() {
                     elegan dan bernilai jangka panjang.
 
                 </p>
+                <div class="about__highlight">
+
+    <div class="about__highlight-year">
+
+        2012
+
+    </div>
+
+    <div>
+
+        <strong>
+
+            Established Since 2012
+
+        </strong>
+
+        <p>
+
+            Lebih dari satu dekade menghadirkan layanan desain interior,
+            custom furniture, dan pengerjaan interior berkualitas untuk
+            hunian maupun ruang komersial di berbagai kota.
+
+        </p>
+
+    </div>
+
+</div>
 
                 <div class="about__features">
 
@@ -84,39 +111,39 @@ export default function About() {
 
                 <div class="about__stats">
 
-                    <div class="about__stat">
+    <div class="about__stat">
 
-                        <h3>120+</h3>
+        <h3>120+</h3>
 
-                        <span>Projects</span>
+        <span>Completed Projects</span>
 
-                    </div>
+    </div>
 
-                    <div class="about__stat">
+    <div class="about__stat">
 
-                        <h3>98%</h3>
+        <h3>98%</h3>
 
-                        <span>Client Satisfaction</span>
+        <span>Client Satisfaction</span>
 
-                    </div>
+    </div>
 
-                    <div class="about__stat">
+    <div class="about__stat">
 
-                        <h3>6+</h3>
+        <h3>2012</h3>
 
-                        <span>Years Experience</span>
+        <span>Established Since</span>
 
-                    </div>
+    </div>
 
-                    <div class="about__stat">
+    <div class="about__stat">
 
-                        <h3>4</h3>
+        <h3>13+</h3>
 
-                        <span>Cities Covered</span>
+        <span>Years Experience</span>
 
-                    </div>
+    </div>
 
-                </div>
+</div>
 
             </div>
 

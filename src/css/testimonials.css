@@ -1,24 +1,91 @@
 /* ==========================================================
-   TESTIMONIALS
+   TESTIMONIALS FINAL
+   PART 1
 ========================================================== */
 
 .testimonials{
 
     position:relative;
 
-    padding:120px 0;
+    padding:140px 0;
 
-    background:var(--color-bg);
+    background:linear-gradient(
+        180deg,
+        #f8f8f8 0%,
+        #ffffff 100%
+    );
+
+    overflow:hidden;
 
 }
+
+/* ==========================================================
+   BACKGROUND EFFECT
+========================================================== */
+
+.testimonials::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-220px;
+
+    right:-220px;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:rgba(212,175,55,.06);
+
+    filter:blur(110px);
+
+}
+
+.testimonials::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-180px;
+
+    bottom:-180px;
+
+    width:380px;
+
+    height:380px;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.03);
+
+    filter:blur(120px);
+
+}
+
+.testimonials .container{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/* ==========================================================
+   GRID
+========================================================== */
 
 .testimonials__grid{
 
     display:grid;
 
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(2,1fr);
 
-    gap:30px;
+    gap:32px;
 
     margin-top:70px;
 
@@ -30,35 +97,87 @@
 
 .testimonial{
 
-    display:flex;
+    position:relative;
 
-    flex-direction:column;
+    overflow:hidden;
 
-    justify-content:space-between;
+    padding:42px;
 
-    padding:38px 34px;
+    border-radius:28px;
 
-    border-radius:24px;
+    background:#fff;
 
-    background:rgba(255,255,255,.03);
-
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid rgba(0,0,0,.05);
 
     transition:
-        transform .35s ease,
-        border-color .35s ease,
-        box-shadow .35s ease;
+
+        transform .45s ease,
+
+        box-shadow .45s ease,
+
+        border-color .45s ease;
+
+    box-shadow:
+
+        0 18px 45px rgba(0,0,0,.05);
 
 }
 
-.testimonial:hover{
+/* ==========================================================
+   GOLD LINE
+========================================================== */
 
-    transform:translateY(-8px);
+.testimonial::before{
 
-    border-color:rgba(215,180,106,.35);
+    content:"";
 
-    box-shadow:
-        0 25px 55px rgba(0,0,0,.35);
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--color-primary),
+        transparent
+    );
+
+    transform:scaleX(0);
+
+    transform-origin:left;
+
+    transition:.45s ease;
+
+}
+
+/* ==========================================================
+   QUOTE ICON
+========================================================== */
+
+.testimonial__quote{
+
+    position:absolute;
+
+    top:24px;
+
+    right:28px;
+
+    font-size:90px;
+
+    font-family:Georgia, serif;
+
+    color:rgba(212,175,55,.15);
+
+    line-height:1;
+
+    transition:.4s ease;
+
+    pointer-events:none;
 
 }
 
@@ -68,13 +187,13 @@
 
 .testimonial__stars{
 
+    color:#D4AF37;
+
+    font-size:1rem;
+
+    letter-spacing:4px;
+
     margin-bottom:24px;
-
-    color:var(--color-primary);
-
-    font-size:1.1rem;
-
-    letter-spacing:3px;
 
 }
 
@@ -84,20 +203,47 @@
 
 .testimonial__review{
 
-    flex:1;
+    font-size:1rem;
 
-    margin-bottom:36px;
+    line-height:2;
 
-    color:var(--color-muted);
+    color:#666;
 
-    line-height:1.9;
-
-    font-style:italic;
+    margin-bottom:40px;
 
 }
 
 /* ==========================================================
-   FOOTER
+   HOVER
+========================================================== */
+
+.testimonial:hover{
+
+    transform:translateY(-10px);
+
+    border-color:rgba(212,175,55,.25);
+
+    box-shadow:
+
+        0 35px 70px rgba(0,0,0,.12);
+
+}
+
+.testimonial:hover::before{
+
+    transform:scaleX(1);
+
+}
+
+.testimonial:hover .testimonial__quote{
+
+    transform:scale(1.1);
+
+    color:rgba(212,175,55,.25);
+
+}
+/* ==========================================================
+   AVATAR & CLIENT
 ========================================================== */
 
 .testimonial__footer{
@@ -106,17 +252,27 @@
 
     align-items:center;
 
-    gap:16px;
+    gap:18px;
+
+    margin-top:auto;
 
 }
 
 .testimonial__avatar{
 
-    width:60px;
+    width:72px;
 
-    height:60px;
+    height:72px;
 
     border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        #f3d77d
+    );
+
+    color:#111;
 
     display:flex;
 
@@ -124,55 +280,398 @@
 
     justify-content:center;
 
-    background:linear-gradient(
-        135deg,
-        var(--color-primary),
-        #c89b4f
-    );
-
-    color:#111;
-
-    font-size:1.2rem;
+    font-size:1.5rem;
 
     font-weight:700;
 
     flex-shrink:0;
 
+    box-shadow:
+        0 12px 30px rgba(212,175,55,.28);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
 }
+
+.testimonial:hover .testimonial__avatar{
+
+    transform:scale(1.08);
+
+    box-shadow:
+        0 20px 40px rgba(212,175,55,.35);
+
+}
+
+/* ==========================================================
+   CLIENT INFO
+========================================================== */
 
 .testimonial__footer h4{
 
+    font-size:1.2rem;
+
+    color:#111;
+
     margin-bottom:6px;
 
-    color:#fff;
-
-    font-size:1rem;
+    font-weight:700;
 
 }
 
 .testimonial__footer span{
 
-    color:var(--color-muted);
+    display:block;
 
-    font-size:.9rem;
+    color:var(--color-primary);
+
+    font-size:.92rem;
+
+    font-weight:600;
+
+    margin-bottom:6px;
+
+}
+
+.testimonial__footer small{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#777;
+
+    font-size:.88rem;
 
 }
 
 /* ==========================================================
-   RESPONSIVE
+   CLIENT BADGE
 ========================================================== */
+
+.testimonial__footer div:last-child{
+
+    flex:1;
+
+}
+
+.testimonial__footer div:last-child::after{
+
+    content:"Verified Client";
+
+    display:inline-flex;
+
+    align-items:center;
+
+    margin-top:12px;
+
+    padding:6px 14px;
+
+    border-radius:999px;
+
+    background:rgba(212,175,55,.10);
+
+    color:var(--color-primary);
+
+    font-size:.75rem;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+
+}
+
+/* ==========================================================
+   CARD DECORATION
+========================================================== */
+
+.testimonial::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:28px;
+
+    border:1px solid transparent;
+
+    pointer-events:none;
+
+    transition:.4s ease;
+
+}
+
+.testimonial:hover::after{
+
+    border-color:rgba(212,175,55,.25);
+
+}
+
+/* ==========================================================
+   GLASS EFFECT
+========================================================== */
+
+.testimonial{
+
+    backdrop-filter:blur(14px);
+
+    -webkit-backdrop-filter:blur(14px);
+
+}
+
+/* ==========================================================
+   SECTION HEADING
+========================================================== */
+
+.testimonials .section-heading{
+
+    max-width:760px;
+
+    margin:0 auto;
+
+    text-align:center;
+
+}
+
+.testimonials .section-description{
+
+    max-width:640px;
+
+    margin:22px auto 0;
+
+    color:#777;
+
+    line-height:1.9;
+
+}
+
+/* ==========================================================
+   STAGGER EFFECT
+========================================================== */
+
+.testimonial:nth-child(2){
+
+    margin-top:40px;
+
+}
+
+.testimonial:nth-child(4){
+
+    margin-top:40px;
+
+}
+
+.testimonial:nth-child(6){
+
+    margin-top:40px;
+
+}
+
+.testimonial:nth-child(8){
+
+    margin-top:40px;
+
+}
+/* ==========================================================
+   TESTIMONIALS FINAL
+   PART 3
+========================================================== */
+
+/* ==========================================================
+   CARD ANIMATION
+========================================================== */
+
+.testimonial{
+
+    animation:testimonialFade .8s ease both;
+
+}
+
+.testimonial:nth-child(1){animation-delay:.1s;}
+.testimonial:nth-child(2){animation-delay:.2s;}
+.testimonial:nth-child(3){animation-delay:.3s;}
+.testimonial:nth-child(4){animation-delay:.4s;}
+.testimonial:nth-child(5){animation-delay:.5s;}
+.testimonial:nth-child(6){animation-delay:.6s;}
+.testimonial:nth-child(7){animation-delay:.7s;}
+.testimonial:nth-child(8){animation-delay:.8s;}
+
+@keyframes testimonialFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   CARD SHINE EFFECT
+========================================================== */
+
+.testimonial{
+
+    isolation:isolate;
+
+}
+
+.testimonial::before{
+
+    z-index:2;
+
+}
+
+.testimonial::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120%;
+
+    left:-120%;
+
+    width:180%;
+
+    height:180%;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            transparent,
+
+            rgba(255,255,255,.22),
+
+            transparent
+
+        );
+
+    transform:rotate(25deg);
+
+    transition:.8s ease;
+
+    pointer-events:none;
+
+}
+
+.testimonial:hover::after{
+
+    top:120%;
+
+    left:120%;
+
+}
+
+/* ==========================================================
+   STAR EFFECT
+========================================================== */
+
+.testimonial__stars{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#D4AF37;
+
+}
+
+.testimonial:hover .testimonial__stars{
+
+    letter-spacing:6px;
+
+    transition:.35s ease;
+
+}
+
+/* ==========================================================
+   REVIEW
+========================================================== */
+
+.testimonial__review{
+
+    min-height:165px;
+
+}
+
+/* ==========================================================
+   AVATAR RING
+========================================================== */
+
+.testimonial__avatar{
+
+    position:relative;
+
+}
+
+.testimonial__avatar::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-6px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(212,175,55,.18);
+
+}
+
+/* ==========================================================
+   GRID RESPONSIVE
+========================================================== */
+
+@media(max-width:1200px){
+
+    .testimonials__grid{
+
+        gap:26px;
+
+    }
+
+}
 
 @media(max-width:992px){
 
     .testimonials{
 
-        padding:100px 0;
+        padding:110px 0;
 
     }
 
     .testimonials__grid{
 
-        grid-template-columns:repeat(2,1fr);
+        grid-template-columns:1fr;
+
+    }
+
+    .testimonial{
+
+        margin-top:0 !important;
 
     }
 
@@ -182,15 +681,77 @@
 
     .testimonials{
 
-        padding:80px 0;
+        padding:90px 0;
 
     }
 
-    .testimonials__grid{
+    .testimonial{
 
-        grid-template-columns:1fr;
+        padding:32px;
 
-        gap:24px;
+        border-radius:22px;
+
+    }
+
+    .testimonial__quote{
+
+        font-size:72px;
+
+        top:18px;
+
+        right:22px;
+
+    }
+
+    .testimonial__review{
+
+        min-height:auto;
+
+    }
+
+    .testimonial__avatar{
+
+        width:62px;
+
+        height:62px;
+
+        font-size:1.2rem;
+
+    }
+
+    .testimonial__footer h4{
+
+        font-size:1rem;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .testimonial{
+
+        padding:26px;
+
+    }
+
+    .testimonial__footer{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .testimonial__footer div:last-child::after{
+
+        margin-top:10px;
+
+    }
+
+    .testimonial__stars{
+
+        font-size:.9rem;
 
     }
 
