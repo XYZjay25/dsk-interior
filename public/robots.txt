@@ -2,4 +2,4 @@ User-agent: *
 
 Allow: /
 
-Sitemap: https://dskinterior.com/sitemap.xml
+Sitemap: https://interiordsk.com/sitemap.xml
