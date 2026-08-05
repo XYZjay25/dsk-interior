@@ -30,31 +30,47 @@ export default function Footer() {
 
                 <div class="footer__social">
 
-                    <a href="#" aria-label="Instagram">
+    <a
+        href="https://www.instagram.com/dsk__interior"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram">
 
-                        Instagram
+        Instagram
 
-                    </a>
+    </a>
 
-                    <a href="https://wa.me/6282218625223" target="_blank">
+    <a
+        href="https://wa.me/6282218625223"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp">
 
-                        WhatsApp
+        WhatsApp
 
-                    </a>
+    </a>
 
-                    <a href="#" aria-label="TikTok">
+    <a
+        href="https://www.tiktok.com/@deposinarkusen1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok">
 
-                        TikTok
+        TikTok
 
-                    </a>
+    </a>
 
-                    <a href="#" aria-label="Facebook">
+    <a
+        href="https://www.facebook.com/qie.moeng"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook">
 
-                        Facebook
+        Facebook
 
-                    </a>
+    </a>
 
-                </div>
+</div>
 
             </div>
 
