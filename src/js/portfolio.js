@@ -2,38 +2,40 @@ const projectData = {
 
     1: {
 
-        title: "Luxury Kitchen Set",
+    title: "Luxury Kitchen Set",
 
-        category: "Kitchen Set",
+    category: "Kitchen Set",
 
-        image: "/images/portfolio/portfolio-1.jpeg",
+    image: "/images/portfolio/kitchen/cover.jpeg",
 
-        description:
-            "Kitchen Set premium dengan konsep Modern Luxury menggunakan material berkualitas tinggi dan finishing yang rapi untuk menciptakan ruang memasak yang elegan dan nyaman.",
+    description:
+        "Kitchen Set premium dengan konsep Modern Luxury menggunakan material berkualitas tinggi dan finishing yang rapi untuk menciptakan ruang memasak yang elegan dan nyaman.",
 
-        location: "Bandung",
+    location: "Bandung",
 
-        style: "Modern Luxury",
+    style: "Modern Luxury",
 
-        material: "HPL Taco",
+    material: "HPL Taco",
 
-        status: "Completed",
+    status: "Completed",
 
-        video: "/videos/kitchen-set.mp4",
+    gallery: [
 
-        gallery: [
+        "/images/portfolio/kitchen/1.jpeg",
 
-            "/images/portfolio/portfolio-1.jpeg",
+        "/images/portfolio/kitchen/2.jpeg",
 
-            "/images/portfolio/portfolio-1.jpeg",
+        "/images/portfolio/kitchen/3.jpeg",
 
-            "/images/portfolio/portfolio-1.jpeg",
+        "/images/portfolio/kitchen/4.jpeg",
 
-            "/images/portfolio/portfolio-1.jpeg"
+        "/images/portfolio/kitchen/5.jpeg",
 
-        ]
+        "/images/portfolio/kitchen/6.jpeg"
 
-    },
+    ]
+
+},
 
     2: {
 
@@ -41,7 +43,7 @@ const projectData = {
 
         category: "Bedroom",
 
-        image: "/images/portfolio/portfolio-2.jpeg",
+        image: "/images/portfolio/bedroom/cover.jpeg",
 
         description:
             "Bedroom modern dengan desain minimalis yang mengutamakan kenyamanan dan estetika.",
@@ -54,13 +56,20 @@ const projectData = {
 
         status: "Completed",
 
-        video: "",
+gallery: [
 
-        gallery: [
+    "/images/portfolio/bedroom/1.jpeg",
 
-            "/images/portfolio/portfolio-2.jpeg"
+    "/images/portfolio/bedroom/2.jpeg",
 
-        ]
+    "/images/portfolio/bedroom/3.jpeg",
+
+    "/images/portfolio/bedroom/4.jpeg",
+
+    "/images/portfolio/bedroom/5.jpeg",
+
+
+]
 
     },
 
@@ -70,7 +79,7 @@ const projectData = {
 
         category: "Office",
 
-        image: "/images/portfolio/portfolio-3.jpeg",
+        image: "/images/portfolio/office/cover.jpeg",
 
         description:
             "Interior kantor modern dengan desain profesional.",
@@ -83,13 +92,17 @@ const projectData = {
 
         status: "Completed",
 
-        video: "",
+gallery: [
 
-        gallery: [
+    "/images/portfolio/office/1.png",
 
-            "/images/portfolio/portfolio-3.jpeg"
+    "/images/portfolio/office/2.png",
 
-        ]
+    "/images/portfolio/office/3.png",
+
+
+
+]
 
     },
 
@@ -99,7 +112,7 @@ const projectData = {
 
         category: "Living Room",
 
-        image: "/images/portfolio/portfolio-4.jpeg",
+        image: "/images/portfolio/living-room/cover.jpeg",
 
         description:
             "Living room elegan dengan nuansa hangat.",
@@ -112,13 +125,21 @@ const projectData = {
 
         status: "Completed",
 
-        video: "",
+gallery: [
 
-        gallery: [
+    "/images/portfolio/living-room/1.jpeg",
 
-            "/images/portfolio/portfolio-4.jpeg"
+    "/images/portfolio/living-room/2.jpeg",
 
-        ]
+    "/images/portfolio/living-room/3.jpeg",
+
+    "/images/portfolio/living-room/4.jpeg",
+
+    "/images/portfolio/living-room/5.jpeg",
+
+    "/images/portfolio/living-room/6.jpeg"
+
+]
 
     },
 
@@ -128,7 +149,7 @@ const projectData = {
 
         category: "Commercial",
 
-        image: "/images/portfolio/portfolio-5.jpeg",
+        image: "/images/portfolio/cafe/cover.jpeg",
 
         description:
             "Interior cafe modern dengan konsep industrial.",
@@ -141,11 +162,14 @@ const projectData = {
 
         status: "Completed",
 
-        video: "",
+
 
         gallery: [
 
-            "/images/portfolio/portfolio-5.jpeg"
+            "/images/portfolio/cafe/1.jpeg",
+            "/images/portfolio/cafe/2.jpeg",
+            "/images/portfolio/cafe/3.jpeg",
+            "/images/portfolio/cafe/4.jpeg",
 
         ]
 
@@ -157,7 +181,7 @@ const projectData = {
 
         category: "Residential",
 
-        image: "/images/portfolio/portfolio-6.jpeg",
+        image: "/images/portfolio/residence/cover.jpeg",
 
         description:
             "Interior rumah mewah dengan sentuhan modern luxury.",
@@ -170,11 +194,19 @@ const projectData = {
 
         status: "Completed",
 
-        video: "",
+
 
         gallery: [
 
-            "/images/portfolio/portfolio-6.jpeg"
+            "/images/portfolio/residence/1.jpeg",
+
+            "/images/portfolio/residence/2.jpeg",
+
+            "/images/portfolio/residence/3.jpeg",
+
+            "/images/portfolio/residence/4.jpeg",
+
+            "/images/portfolio/residence/5.jpeg",
 
         ]
 
@@ -211,6 +243,7 @@ export default function portfolioModal() {
         <div class="portfolio-detail__left">
 
             <img
+                id="portfolioHero"
                 class="portfolio-detail__hero"
                 src="${project.image}"
                 alt="${project.title}">
@@ -289,34 +322,7 @@ export default function portfolioModal() {
 
     </div>
 
-    ${
-        project.video
-            ? `
-            <div class="portfolio-detail__video">
 
-                <h3>
-
-                    Video Finishing
-
-                </h3>
-
-                <video
-                    controls
-                    autoplay
-                    muted
-                    loop
-                    playsinline>
-
-                    <source
-                        src="${project.video}"
-                        type="video/mp4">
-
-                </video>
-
-            </div>
-            `
-            : ""
-    }
 
     <div class="portfolio-detail__gallery-wrapper">
 
@@ -328,13 +334,15 @@ export default function portfolioModal() {
 
         <div class="portfolio-detail__gallery">
 
-            ${project.gallery
-                .map(image => `
-                    <img
-                        src="${image}"
-                        alt="${project.title}">
-                `)
-                .join("")}
+            ${project.gallery.map(image => `
+
+                <img
+                    class="portfolio-thumb"
+                    src="${image}"
+                    data-image="${image}"
+                    alt="${project.title}">
+
+            `).join("")}
 
         </div>
 
@@ -343,10 +351,163 @@ export default function portfolioModal() {
 </div>
 
 `;
+const hero = detail.querySelector("#portfolioHero");
 
-            modal.classList.add("portfolio-modal--show");
+const thumbs = detail.querySelectorAll(".portfolio-thumb");
 
-            document.body.classList.add("portfolio-open");
+if (thumbs.length) {
+
+    thumbs[0].classList.add("active");
+
+}
+
+thumbs.forEach((thumb) => {
+
+    thumb.addEventListener("click", () => {
+
+        hero.src = thumb.dataset.image;
+
+        thumbs.forEach(t => t.classList.remove("active"));
+
+        thumb.classList.add("active");
+
+    });
+
+});
+
+// =====================
+// IMAGE VIEWER
+// =====================
+
+const viewer = document.querySelector(".image-viewer");
+
+const viewerImage = viewer.querySelector(".image-viewer__image");
+
+const viewerOverlay = viewer.querySelector(".image-viewer__overlay");
+
+const viewerClose = viewer.querySelector(".image-viewer__close");
+
+const viewerPrev = viewer.querySelector(".image-viewer__prev");
+
+const viewerNext = viewer.querySelector(".image-viewer__next");
+
+let currentIndex = 0;
+
+hero.addEventListener("click", () => {
+
+    currentIndex = project.gallery.indexOf(hero.src.replace(window.location.origin, ""));
+
+    if(currentIndex < 0){
+
+        currentIndex = 0;
+
+    }
+
+    viewerImage.src = project.gallery[currentIndex];
+
+    viewer.classList.add("image-viewer--show");
+
+    document.body.style.overflow = "hidden";
+
+});
+
+function closeViewer(){
+
+    viewer.classList.remove("image-viewer--show");
+
+    document.body.style.overflow = "";
+
+}
+
+viewerNext.addEventListener("click", () => {
+
+    currentIndex++;
+
+    if(currentIndex >= project.gallery.length){
+
+        currentIndex = 0;
+
+    }
+
+    viewerImage.src = project.gallery[currentIndex];
+
+});
+
+viewerPrev.addEventListener("click", () => {
+
+    currentIndex--;
+
+    if(currentIndex < 0){
+
+        currentIndex = project.gallery.length - 1;
+
+    }
+
+    changeViewerImage(project.gallery[currentIndex]);
+
+    function changeViewerImage(src){
+
+    viewerImage.classList.add("is-changing");
+
+    setTimeout(()=>{
+
+        viewerImage.src = src;
+
+        viewerImage.classList.remove("is-changing");
+
+    },180);
+
+}
+
+let touchStartX = 0;
+
+let touchEndX = 0;
+
+viewerImage.addEventListener("touchstart",(e)=>{
+
+    touchStartX = e.changedTouches[0].screenX;
+
+});
+
+viewerImage.addEventListener("touchend",(e)=>{
+
+    touchEndX = e.changedTouches[0].screenX;
+
+    handleSwipe();
+
+});
+
+function handleSwipe(){
+
+    const distance = touchStartX - touchEndX;
+
+    if(Math.abs(distance) < 50){
+
+        return;
+
+    }
+
+    if(distance > 0){
+
+        viewerNext.click();
+
+    }else{
+
+        viewerPrev.click();
+
+    }
+
+}
+
+});
+
+viewerOverlay.addEventListener("click", closeViewer);
+
+viewerClose.addEventListener("click", closeViewer);
+
+modal.classList.add("portfolio-modal--show");
+
+document.body.classList.add("portfolio-open");
 
         });
 

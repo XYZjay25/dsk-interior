@@ -1237,3 +1237,219 @@ body.portfolio-open{
     }
 
 }
+
+.portfolio-thumb{
+
+    cursor:pointer;
+
+    border:3px solid transparent;
+
+    border-radius:14px;
+
+    transition:.3s;
+
+}
+
+.portfolio-thumb:hover{
+
+    transform:scale(.96);
+
+}
+
+.portfolio-thumb.active{
+
+    border:3px solid var(--color-secondary);
+
+}
+
+/* ===========================
+   IMAGE VIEWER
+=========================== */
+
+.image-viewer{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:9999;
+
+}
+
+.image-viewer--show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.image-viewer__overlay{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+.image-viewer__image{
+
+    max-width:88vw;
+
+    max-height:88vh;
+
+    border-radius:18px;
+
+    box-shadow:0 20px 80px rgba(0,0,0,.45);
+
+    position:relative;
+
+    z-index:2;
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease;
+
+}
+
+.image-viewer__image.is-changing{
+
+    opacity:0;
+
+    transform:scale(.96);
+
+}
+
+.image-viewer__close{
+
+    position:absolute;
+
+    top:30px;
+
+    right:30px;
+
+    width:54px;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#111;
+
+    color:#fff;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    z-index:3;
+
+}
+
+.image-viewer__prev,
+
+.image-viewer__next{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:60px;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(8px);
+
+    color:#fff;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    z-index:3;
+
+}
+
+.image-viewer__prev{
+
+    left:40px;
+
+}
+
+.image-viewer__next{
+
+    right:40px;
+
+}
+
+.image-viewer__prev:hover,
+
+.image-viewer__next:hover,
+
+.image-viewer__close:hover{
+
+    background:var(--color-secondary);
+
+    color:#000;
+
+}
+
+@media(max-width:768px){
+
+    .image-viewer__prev,
+
+    .image-viewer__next{
+
+        width:46px;
+
+        height:46px;
+
+        font-size:24px;
+
+    }
+
+    .image-viewer__prev{
+
+        left:14px;
+
+    }
+
+    .image-viewer__next{
+
+        right:14px;
+
+    }
+
+    .image-viewer__close{
+
+        top:16px;
+
+        right:16px;
+
+    }
+
+}
